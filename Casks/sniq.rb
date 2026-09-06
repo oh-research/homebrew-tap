@@ -1,6 +1,6 @@
 cask "sniq" do
-  version "1.5.0"
-  sha256 "aa264c7f7b9e141d15212bf4db120e24aa362e4a2016d7515ebbbea7d2f39a1f"
+  version "1.5.1"
+  sha256 "0b4b4d02b7c05c9d5414af84e1a8a5b20d806874e1beb3ec5bb305448e60326c"
 
   url "https://github.com/oh-research/Sniq/releases/download/v#{version}/sniq-#{version}.dmg"
   name "Sniq"
