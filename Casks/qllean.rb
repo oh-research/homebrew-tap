@@ -1,6 +1,6 @@
 cask "qllean" do
-  version "0.1.1"
-  sha256 "71a232e7153d91e37831a7084576821cfa5b2bd2eac13831a67456c52f6bdb80"
+  version "0.1.2"
+  sha256 "7401359222a444ca606089a7b7719c3462096b324158d8bd819c25247dd0ec04"
 
   url "https://github.com/oh-research/QLLean/releases/download/v#{version}/qllean-#{version}.dmg"
   name "QLLean"
@@ -11,14 +11,13 @@ cask "qllean" do
 
   app "QLLean.app"
 
-  # Opening the app once registers the Quick Look extension.
-  postflight do
-    system_command "/usr/bin/open",
-                   args: ["#{appdir}/QLLean.app"]
-  end
-
   zap trash: [
     "~/Library/Application Scripts/com.ohresearch.qllean.qlleanPreview",
     "~/Library/Containers/com.ohresearch.qllean.qlleanPreview",
   ]
+
+  caveats <<~EOS
+    Open QLLean once to register its Quick Look extension:
+      open "#{appdir}/QLLean.app"
+  EOS
 end
