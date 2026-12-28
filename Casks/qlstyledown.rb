@@ -1,6 +1,6 @@
 cask "qlstyledown" do
-  version "1.0.4"
-  sha256 "1c1446897a198a6d23fe8e09c74b405304559602196c27af4d306a6904d3638b"
+  version "1.0.5"
+  sha256 "60ef324987cc47cd932543ebf4f7c9825645de5425dd65d05e1a03aec15f7ea6"
 
   url "https://github.com/oh-research/QLStyledown/releases/download/v#{version}/qlstyledown-#{version}.dmg"
   name "qlstyledown"
