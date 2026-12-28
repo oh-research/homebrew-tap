@@ -11,15 +11,17 @@ cask "screendial" do
 
   app "ScreenDial.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/ScreenDial.app"]
-    system_command "/usr/bin/open",
-                   args: ["#{appdir}/ScreenDial.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ScreenDial.app"]
   end
 
   zap trash: [
-    "~/Library/Preferences/com.ohresearch.screendial.plist",
     "~/Library/Application Support/ScreenDial",
+    "~/Library/Preferences/com.ohresearch.screendial.plist",
   ]
+
+  caveats <<~EOS
+    Open ScreenDial once to finish setup:
+      open "#{appdir}/ScreenDial.app"
+  EOS
 end

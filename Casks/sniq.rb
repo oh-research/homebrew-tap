@@ -11,13 +11,13 @@ cask "sniq" do
 
   app "Sniq.app"
 
-  postflight do
-    system_command "/usr/bin/open",
-                   args: ["#{appdir}/Sniq.app"]
-  end
-
   zap trash: [
-    "~/Library/Preferences/com.ohresearch.sniq.plist",
     "~/Library/Application Support/Sniq",
+    "~/Library/Preferences/com.ohresearch.sniq.plist",
   ]
+
+  caveats <<~EOS
+    Open Sniq once to finish setup:
+      open "#{appdir}/Sniq.app"
+  EOS
 end

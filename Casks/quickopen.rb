@@ -11,14 +11,14 @@ cask "quickopen" do
 
   app "QuickOpen.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/QuickOpen.app"]
-    system_command "/usr/bin/open",
-                   args: ["#{appdir}/QuickOpen.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/QuickOpen.app"]
   end
 
-  zap trash: [
-    "~/Library/Preferences/com.ohresearch.QuickOpen.plist",
-  ]
+  zap trash: "~/Library/Preferences/com.ohresearch.QuickOpen.plist"
+
+  caveats <<~EOS
+    Open QuickOpen once to finish setup:
+      open "#{appdir}/QuickOpen.app"
+  EOS
 end
