@@ -12,10 +12,6 @@ cask "qlstyledown" do
   app "QLStyledown.app"
   binary "#{appdir}/QLStyledown.app/Contents/MacOS/qlstyledown-cli", target: "qlstyledown"
 
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/QLStyledown.app"]
-  end
-
   zap trash: [
     "~/.qlstyledown",
     "~/Library/Application Scripts/com.ohresearch.qlstyledown",
