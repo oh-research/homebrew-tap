@@ -1,6 +1,6 @@
 cask "quickopen" do
-  version "1.0.3"
-  sha256 "2c742de0509ea5bbc533185d3a0044d107c8e2c34f94eafbc4dc972db19456d5"
+  version "1.0.4"
+  sha256 "adc444560e849957e03fc7f2c932ca5111dbb78dd93f58fad08bc99f934561f1"
 
   url "https://github.com/oh-research/QuickOpen/releases/download/v#{version}/quickopen-#{version}.dmg"
   name "QuickOpen"
@@ -10,10 +10,6 @@ cask "quickopen" do
   depends_on macos: :sonoma
 
   app "QuickOpen.app"
-
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/QuickOpen.app"]
-  end
 
   zap trash: "~/Library/Preferences/com.ohresearch.QuickOpen.plist"
 
