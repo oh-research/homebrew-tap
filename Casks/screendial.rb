@@ -1,6 +1,6 @@
 cask "screendial" do
-  version "0.3.0"
-  sha256 "53b08054686df0da23f0d3db132b7098933335fa32b65e13528cd6b10c0e387b"
+  version "0.3.1"
+  sha256 "e6d6f2e1894664361ec7e46541cbf1b97afc3f392dcc4b352b049c4e2d4edf4e"
 
   url "https://github.com/oh-research/ScreenDial/releases/download/v#{version}/screendial-#{version}.dmg"
   name "ScreenDial"
@@ -10,10 +10,6 @@ cask "screendial" do
   depends_on macos: :sequoia
 
   app "ScreenDial.app"
-
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ScreenDial.app"]
-  end
 
   zap trash: [
     "~/Library/Application Support/ScreenDial",
